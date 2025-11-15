@@ -7,6 +7,7 @@ import AppealViewer from "@/components/AppealViewer";
 import Instructions from "@/components/Instructions";
 import SocialShare from "@/components/SocialShare";
 import Footer from "@/components/Footer";
+import CookieConsent from "@/components/CookieConsent";
 
 const Index = () => {
   return (
@@ -22,6 +23,7 @@ const Index = () => {
         <SocialShare />
       </main>
       <Footer />
+      <CookieConsent />
     </div>
   );
 };
