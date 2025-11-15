@@ -1,0 +1,122 @@
+import { ExternalLink } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
+import historical1 from "@/assets/historical_1.jpg";
+import historical2 from "@/assets/historical_2.jpg";
+import historical3 from "@/assets/historical_3.jpg";
+import historical4 from "@/assets/historical_4.jpg";
+import official1 from "@/assets/official_1.jpg";
+import official2 from "@/assets/official_2.jpg";
+import proposed1 from "@/assets/proposed_1.jpg";
+import proposed2 from "@/assets/proposed_2.jpg";
+import proposed3 from "@/assets/proposed_3.jpg";
+import historicalFiles from "@/data/historical_files.json";
+
+const ProjectVisualization = () => {
+  const historicalImages = [
+    { src: historical1, alt: "Историческое фото улицы Адмирала Октябрьского 1" },
+    { src: historical2, alt: "Историческое фото улицы Адмирала Октябрьского 2" },
+    { src: historical3, alt: "Историческое фото улицы Адмирала Октябрьского 3" },
+    { src: historical4, alt: "Историческое фото улицы Адмирала Октябрьского 4" },
+  ];
+
+  const officialImages = [
+    { src: official1, alt: "Проект реконструкции с тёмным гранитом 1" },
+    { src: official2, alt: "Проект реконструкции с тёмным гранитом 2" },
+  ];
+
+  const proposedImages = [
+    { src: proposed1, alt: "Концепция со светлым камнем 1" },
+    { src: proposed2, alt: "Концепция со светлым камнем 2" },
+    { src: proposed3, alt: "Концепция со светлым камнем 3" },
+  ];
+
+  return (
+    <section className="py-12 md:py-16 bg-card">
+      <div className="container mx-auto px-4 max-w-6xl">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            Сравните: было — стало — может быть
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+            Архивные фотографии, текущий проект реконструкции и наше предложение по восстановлению исторического облика
+          </p>
+        </div>
+        
+        <Tabs defaultValue="historical" className="w-full">
+          <TabsList className="grid w-full grid-cols-3">
+            <TabsTrigger value="historical">Исторические фото</TabsTrigger>
+            <TabsTrigger value="official">Проект властей</TabsTrigger>
+            <TabsTrigger value="proposed">Наша концепция</TabsTrigger>
+          </TabsList>
+          
+          <TabsContent value="historical" className="mt-6">
+            <p className="text-muted-foreground mb-4 text-center">
+              Архивные фотографии улицы показывают традиционный облик со светлым камнем
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {historicalImages.map((image, index) => {
+                const sourceData = historicalFiles.find(f => f.file === `historical_${index + 1}.jpg`);
+                return (
+                  <div key={index} className="group relative overflow-hidden rounded-lg border border-border">
+                    <img
+                      src={image.src}
+                      alt={image.alt}
+                      className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    {sourceData && (
+                      <a
+                        href={sourceData.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="absolute bottom-2 right-2 bg-background/90 backdrop-blur-sm px-3 py-1.5 rounded-md text-sm text-foreground hover:bg-accent hover:text-accent-foreground transition-colors flex items-center gap-1.5"
+                      >
+                        Источник
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </TabsContent>
+          
+          <TabsContent value="official" className="mt-6">
+            <p className="text-muted-foreground mb-4 text-center">
+              Планируемая реконструкция с использованием тёмного гранита
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {officialImages.map((image, index) => (
+                <div key={index} className="overflow-hidden rounded-lg border border-border">
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    className="w-full h-auto object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          </TabsContent>
+          
+          <TabsContent value="proposed" className="mt-6">
+            <p className="text-muted-foreground mb-4 text-center">
+              Предлагаемая концепция восстановления исторического облика со светлым камнем и зеленью
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {proposedImages.map((image, index) => (
+                <div key={index} className="overflow-hidden rounded-lg border border-border">
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    className="w-full h-auto object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </section>
+  );
+};
+
+export default ProjectVisualization;

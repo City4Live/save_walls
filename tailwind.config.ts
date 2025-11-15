@@ -13,6 +13,9 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'system-ui', 'sans-serif'],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -57,13 +60,14 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
-        stone: {
-          DEFAULT: "hsl(var(--stone))",
-          dark: "hsl(var(--stone-dark))",
+        blue: {
+          bg: "hsl(var(--blue-bg))",
+          transition: "hsl(var(--blue-transition))",
+          main: "hsl(var(--blue-main))",
+          accent: "hsl(var(--blue-accent))",
         },
-        sea: {
-          DEFAULT: "hsl(var(--sea))",
-          dark: "hsl(var(--sea-dark))",
+        warm: {
+          accent: "hsl(var(--warm-accent))",
         },
       },
       borderRadius: {

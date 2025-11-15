@@ -8,99 +8,94 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 42 40% 96%;
-    --foreground: 210 60% 15%;
+    --background: 0 0% 100%;
+    --foreground: 210 67% 14%;
 
     --card: 0 0% 100%;
-    --card-foreground: 210 60% 15%;
+    --card-foreground: 210 67% 14%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 210 60% 15%;
+    --popover-foreground: 210 67% 14%;
 
-    --primary: 210 65% 25%;
-    --primary-foreground: 42 45% 94%;
+    --primary: 201 76% 42%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 42 35% 88%;
-    --secondary-foreground: 210 60% 15%;
+    --secondary: 202 32% 78%;
+    --secondary-foreground: 210 67% 14%;
 
-    --muted: 42 30% 92%;
-    --muted-foreground: 210 20% 45%;
+    --muted: 202 32% 90%;
+    --muted-foreground: 200 50% 35%;
 
-    --accent: 210 70% 45%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 37 47% 74%;
+    --accent-foreground: 210 67% 14%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 42 25% 85%;
-    --input: 42 25% 85%;
-    --ring: 210 65% 25%;
+    --border: 202 32% 85%;
+    --input: 202 32% 85%;
+    --ring: 201 76% 42%;
     
-    --stone: 42 35% 88%;
-    --stone-dark: 42 30% 75%;
-    --sea: 210 70% 45%;
-    --sea-dark: 210 65% 25%;
+    --blue-bg: 210 67% 14%;
+    --blue-transition: 200 100% 22%;
+    --blue-main: 201 76% 42%;
+    --blue-accent: 202 32% 78%;
+    --warm-accent: 37 47% 74%;
 
     --radius: 0.5rem;
 
     --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-foreground: 210 67% 14%;
+    --sidebar-primary: 201 76% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 202 32% 90%;
+    --sidebar-accent-foreground: 210 67% 14%;
+    --sidebar-border: 202 32% 85%;
+    --sidebar-ring: 201 76% 42%;
   }
 
   .dark {
-    --background: 210 60% 8%;
-    --foreground: 42 45% 94%;
+    --background: 210 67% 14%;
+    --foreground: 0 0% 98%;
 
-    --card: 210 50% 12%;
-    --card-foreground: 42 45% 94%;
+    --card: 200 60% 20%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 210 50% 12%;
-    --popover-foreground: 42 45% 94%;
+    --popover: 210 67% 14%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 42 45% 88%;
-    --primary-foreground: 210 60% 15%;
+    --primary: 201 76% 42%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 18%;
-    --secondary-foreground: 42 45% 94%;
+    --secondary: 200 100% 22%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 210 40% 18%;
-    --muted-foreground: 210 15% 65%;
+    --muted: 200 60% 20%;
+    --muted-foreground: 202 32% 78%;
 
-    --accent: 210 70% 50%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 200 100% 22%;
+    --accent-foreground: 0 0% 98%;
 
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 210 40% 20%;
-    --input: 210 40% 20%;
-    --ring: 42 45% 88%;
+    --border: 200 60% 20%;
+    --input: 200 60% 20%;
+    --ring: 201 76% 42%;
     
-    --stone: 42 20% 25%;
-    --stone-dark: 42 15% 18%;
-    --sea: 210 70% 50%;
-    --sea-dark: 210 70% 35%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --blue-bg: 210 67% 14%;
+    --blue-transition: 200 100% 22%;
+    --blue-main: 201 76% 42%;
+    --blue-accent: 202 32% 78%;
+    --warm-accent: 37 47% 74%;
+    --sidebar-background: 210 67% 14%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 201 76% 42%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 200 100% 22%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 200 60% 20%;
+    --sidebar-ring: 201 76% 42%;
   }
 }
 
@@ -111,5 +106,6 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   }
 }

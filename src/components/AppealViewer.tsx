@@ -50,11 +50,16 @@ const AppealViewer = () => {
   };
 
   return (
-    <section className="py-8 md:py-12 bg-secondary/30">
+    <section id="appeal-section" className="py-12 md:py-16 bg-background">
       <div className="container mx-auto px-4 max-w-4xl">
-        <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center text-foreground">
-          Готовые тексты обращений
-        </h2>
+        <div className="text-center mb-8">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            Готовые тексты обращений
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Выберите один из пяти вариантов, скопируйте текст и отправьте через официальные каналы связи с властями
+          </p>
+        </div>
         
         <Card className="p-6 md:p-8 shadow-lg border-2">
           <div className="mb-4 flex items-center justify-between">
@@ -97,7 +102,7 @@ const AppealViewer = () => {
             <Button
               onClick={handleCopy}
               size="lg"
-              className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-lg"
             >
               {copied ? (
                 <>

@@ -3,17 +3,25 @@ import { ExternalLink } from "lucide-react";
 
 const Instructions = () => {
   return (
-    <section className="py-8 md:py-12 bg-card">
+    <section className="py-12 md:py-16 bg-muted/50">
       <div className="container mx-auto px-4 max-w-4xl">
-        <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center text-foreground">
-          Как отправить обращение
-        </h2>
+        <div className="text-center mb-8">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            Как отправить обращение
+          </h2>
+          <p className="text-lg text-muted-foreground">
+            Два простых способа донести вашу позицию до властей города
+          </p>
+        </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          <Card className="p-6 hover:shadow-lg transition-shadow">
-            <h3 className="text-xl font-semibold mb-4 text-accent flex items-center gap-2">
-              Вариант 1: «Решаем вместе»
-              <ExternalLink className="h-5 w-5" />
+        <div className="grid md:grid-cols-2 gap-6 mb-8">
+          <Card className="p-6 md:p-8 hover:shadow-lg transition-shadow border-2 hover:border-primary">
+            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+              <span className="text-2xl font-bold text-primary">1</span>
+            </div>
+            <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
+              Портал «Решаем вместе»
+              <ExternalLink className="h-5 w-5 text-primary" />
             </h3>
             <ol className="space-y-3 text-foreground/90 list-decimal list-inside">
               <li>Перейдите на портал «Решаем вместе»</li>
@@ -25,10 +33,13 @@ const Instructions = () => {
             </ol>
           </Card>
 
-          <Card className="p-6 hover:shadow-lg transition-shadow">
-            <h3 className="text-xl font-semibold mb-4 text-accent flex items-center gap-2">
-              Вариант 2: Форма обратной связи
-              <ExternalLink className="h-5 w-5" />
+          <Card className="p-6 md:p-8 hover:shadow-lg transition-shadow border-2 hover:border-primary">
+            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+              <span className="text-2xl font-bold text-primary">2</span>
+            </div>
+            <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
+              Форма обратной связи губернатора
+              <ExternalLink className="h-5 w-5 text-primary" />
             </h3>
             <ol className="space-y-3 text-foreground/90 list-decimal list-inside">
               <li>
@@ -37,7 +48,7 @@ const Instructions = () => {
                   href="https://sev.gov.ru/feedback/new/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-accent underline hover:text-accent/80"
+                  className="text-primary underline hover:text-primary/80 font-medium"
                 >
                   форму на сайте
                 </a>
@@ -51,8 +62,10 @@ const Instructions = () => {
           </Card>
         </div>
 
-        <div className="mt-8 p-6 bg-accent/10 rounded-lg border-l-4 border-accent">
-          <p className="text-foreground font-medium mb-2">💡 Важно:</p>
+        <div className="mt-8 p-6 bg-primary/5 rounded-lg border-l-4 border-primary">
+          <p className="text-foreground font-semibold mb-3 text-lg flex items-center gap-2">
+            <span className="text-2xl">💡</span> Важно помнить:
+          </p>
           <ul className="space-y-2 text-foreground/90">
             <li>• Обязательно укажите ваши реальные ФИО и контакты</li>
             <li>• Обращения с неполными данными могут быть не рассмотрены</li>
