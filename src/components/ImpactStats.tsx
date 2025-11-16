@@ -11,7 +11,7 @@ const ImpactStats = () => {
             </div>
             <div className="text-3xl font-bold text-primary mb-2">Быстро</div>
             <p className="text-muted-foreground">
-              Готовые тексты обращений — просто скопируйте и отправьте
+              Подготовили шаблоны обращений - можете скопировать или отредактировать по своему усмотрению
             </p>
           </div>
 

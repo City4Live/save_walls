@@ -131,7 +131,7 @@ const ProjectVisualization = () => {
           
           <TabsContent value="proposed" className="mt-6">
             <p className="text-muted-foreground mb-4 text-center">
-              Предлагаемая концепция восстановления исторического облика со светлым камнем и зеленью
+              Предлагаемая концепция восстановления исторического облика со светлым камнем и озеленением
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {proposedImages.map((image, index) => (

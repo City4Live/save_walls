@@ -16,7 +16,7 @@ const HeroSection = () => {
             улицы Адмирала Октябрьского
           </h1>
           <p className="text-xl md:text-2xl mb-8 text-white/95 max-w-3xl mx-auto">
-            Помогите сохранить историческое наследие Севастополя — отправьте обращение властям города
+            Помогите сохранить историческое наследие Севастополя — отправьте обращение правительству города
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
@@ -32,16 +32,16 @@ const HeroSection = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
             <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20">
-              <div className="text-3xl md:text-4xl font-bold mb-2">5</div>
-              <div className="text-sm md:text-base text-white/90">готовых вариантов обращения</div>
+              <div className="text-3xl md:text-4xl font-bold mb-2">&gt;100</div>
+              <div className="text-sm md:text-base text-white/90">лет истории</div>
             </div>
             <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20">
               <div className="text-3xl md:text-4xl font-bold mb-2">2 мин</div>
-              <div className="text-sm md:text-base text-white/90">чтобы отправить текст</div>
+              <div className="text-sm md:text-base text-white/90">чтобы отправить обращение</div>
             </div>
             <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20">
-              <div className="text-3xl md:text-4xl font-bold mb-2">XX век</div>
-              <div className="text-sm md:text-base text-white/90">исторический камень</div>
+              <div className="text-3xl md:text-4xl font-bold mb-2">2025 год</div>
+              <div className="text-sm md:text-base text-white/90">шанс вернуть исторический облик</div>
             </div>
           </div>
         </div>
