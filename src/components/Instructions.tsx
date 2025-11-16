@@ -1,5 +1,4 @@
 import { Card } from "./ui/card";
-import { ExternalLink } from "lucide-react";
 
 const Instructions = () => {
   return (
@@ -10,7 +9,7 @@ const Instructions = () => {
             Как отправить обращение
           </h2>
           <p className="text-lg text-muted-foreground">
-            Два простых способа донести вашу позицию до властей города
+            Нескоько простых способов донести вашу позицию до властей города
           </p>
         </div>
 
@@ -19,7 +18,7 @@ const Instructions = () => {
             <span className="text-2xl">⭐</span> Рекомендуем использовать:
           </p>
           <p className="text-foreground/90">
-            Портал «Решаем вместе» и форма губернатора (sev.gov.ru) — это приоритетные каналы связи с властями города. 
+            Мобильное приложение «Решаем вместе» или официальный сайт Правительства Севастополя. 
             Если у вас нет аккаунта Госуслуг, используйте запасной вариант через сайт Ленинского округа.
           </p>
         </div>
@@ -30,27 +29,25 @@ const Instructions = () => {
               <span className="text-2xl font-bold text-primary">1</span>
             </div>
             <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
-              «Решаем вместе»
-              <ExternalLink className="h-5 w-5 text-primary" />
+              Мобильное приложение «Решаем вместе»
             </h3>
+            <h4 className="font-semibold mb-2">У вас есть аккаунт госуслуг и приложение «Решаем вместе»?</h4>
             <ol className="space-y-3 text-foreground/90 list-decimal list-inside">
               <li>
-                Перейдите{" "}
+                
                 <a
                   href="https://pos.gosuslugi.ru/help/obratitsya_v_pos"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary underline hover:text-primary/80 font-medium"
                 >
-                  по ссылке
-                </a>{" "}
+                  Открыть приложение «Решаем вместе»
+                </a>
                 (откроется приложение или магазин приложений)
               </li>
-              <li>Войдите через Госуслуги</li>
-              <li>Создайте новое обращение</li>
-              <li>Вставьте скопированный текст</li>
-              <li>Укажите тему: «Сохранение исторического облика»</li>
-              <li>Отправьте обращение</li>
+              <li>Нажмите «Сообщить о проблеме»</li>
+              <li>Напишите или вставьте скопированный текст обращения</li>
+              <li>Нажмите «Далее», затем «Отправить»</li>
             </ol>
           </Card>
 
@@ -59,26 +56,24 @@ const Instructions = () => {
               <span className="text-2xl font-bold text-primary">2</span>
             </div>
             <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
-              Форма губернатора
-              <ExternalLink className="h-5 w-5 text-primary" />
+              Сайт Правительства
             </h3>
+            <h4 className="font-semibold mb-2">У вас нет приложения «Решаем вместе» или вы зашли с компьютера?</h4>
             <ol className="space-y-3 text-foreground/90 list-decimal list-inside">
               <li>
-                Откройте{" "}
                 <a
                   href="https://sev.gov.ru/feedback/new/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary underline hover:text-primary/80 font-medium"
                 >
-                  форму на сайте
+                  Открыть форму на сайте Правительства
                 </a>
               </li>
-              <li>Выберите «Губернатору Севастополя»</li>
-              <li>Вставьте скопированный текст обращения</li>
-              <li>Заполните ФИО и контактные данные</li>
-              <li>Укажите тему обращения</li>
-              <li>Отправьте форму</li>
+              <li>Выберите получатель обращения: «Губернатор Севастополя»</li>
+              <li>Напишите или вставьте скопированный текст обращения</li>
+              <li>Нажмите Я даю согласие на обработку своих персональных данных</li>
+              <li>Нажмите «Отправить»</li>
             </ol>
           </Card>
 
@@ -87,26 +82,25 @@ const Instructions = () => {
               <span className="text-2xl font-bold text-primary">3</span>
             </div>
             <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
-              Ленинский округ
-              <ExternalLink className="h-5 w-5 text-primary" />
+              Сайт Ленинского округа
             </h3>
+            <h4 className="font-semibold mb-2">У нет аккаунта госуслуг?</h4>
             <ol className="space-y-3 text-foreground/90 list-decimal list-inside">
               <li>
-                Откройте{" "}
                 <a
                   href="https://lmosev.ru/administration/e-reception/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary underline hover:text-primary/80 font-medium"
                 >
-                  электронную приёмную
+                  Открыть электронную приёмную
                 </a>
               </li>
-              <li>Заполните форму обращения</li>
-              <li>Вставьте скопированный текст</li>
-              <li>Укажите контактные данные</li>
-              <li>Выберите тему обращения</li>
-              <li>Отправьте форму</li>
+              <li>Заполните форму обращения (заполните все поля)</li>
+              <li>Напишите или вставьте скопированный текст обращения</li>
+              <li>Укажите тему обращения</li>
+              <li>Нажмите Я даю согласие на обработку своих персональных данных</li>
+              <li>Нажмите «Отправить запрос»</li>
             </ol>
           </Card>
         </div>
@@ -115,10 +109,10 @@ const Instructions = () => {
           <p className="text-foreground font-semibold mb-3 text-lg flex items-center gap-2">
             <span className="text-2xl">💡</span> Важно помнить:
           </p>
-          <ul className="space-y-2 text-foreground/90">
-            <li>• Обязательно укажите ваши реальные ФИО и контакты</li>
-            <li>• Обращения с неполными данными могут быть не рассмотрены</li>
-            <li>• Вы можете изменить текст перед отправкой по своему усмотрению</li>
+          <ul className="list-disc space-y-2 text-foreground/90">
+            <li>Обязательно укажите ваши реальные ФИО</li>
+            <li>Обращения с неполными данными могут быть не рассмотрены</li>
+            <li>Укажите правильный email (желательно на российском сервисе), иначе ответ может не дойти</li>
           </ul>
         </div>
       </div>

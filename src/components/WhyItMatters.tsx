@@ -53,7 +53,7 @@ const WhyItMatters = () => {
           </Card>
         </div>
 
-        <div className="bg-card border-2 border-warm-accent rounded-lg p-6 md:p-8">
+        <div className="bg-card border-2 border-primary rounded-lg p-6 md:p-8">
           <h3 className="text-2xl font-bold mb-4 text-center">Что мы предлагаем?</h3>
           <ul className="space-y-3 max-w-2xl mx-auto">
             <li className="flex items-start gap-3">

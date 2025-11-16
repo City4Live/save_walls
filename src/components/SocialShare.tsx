@@ -26,9 +26,7 @@ const SocialShare = () => {
           >
             <div className="telegram">Отправить</div>
             <div className="vkontakte">Поделиться</div>
-            <div className="twitter">Твитнуть</div>
-            <div className="facebook">Поделиться</div>
-            <div className="whatsapp">Отправить</div>
+            <div className="odnoklassniki">Поделиться</div>
           </div>
         </div>
       </div>

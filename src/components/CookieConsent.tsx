@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Button } from "./ui/button";
-import { X } from "lucide-react";
 
 const CookieConsent = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -18,11 +17,6 @@ const CookieConsent = () => {
     setIsVisible(false);
   };
 
-  const handleDecline = () => {
-    localStorage.setItem("cookie-consent", "declined");
-    setIsVisible(false);
-  };
-
   if (!isVisible) return null;
 
   return (
@@ -34,29 +28,16 @@ const CookieConsent = () => {
               Использование файлов cookie и обработка данных
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Мы используем файлы cookie для обеспечения работы сайта и функций социальных сетей, 
-              а также для анализа посещаемости. Используя наш сайт, вы соглашаетесь с обработкой 
-              персональных данных в соответствии с{" "}
-              <span className="font-medium">Регламентом ЕС 2016/679 (GDPR)</span> и{" "}
-              <span className="font-medium">Федеральным законом РФ № 152-ФЗ</span> "О персональных данных".
-              Вы можете управлять настройками cookie в своем браузере.
+               Уважаемые посетители! К сайту подключен сервис Яндекс.Метрика, который также использует файлы cookie
             </p>
           </div>
           <div className="flex items-center gap-3 flex-shrink-0">
-            <Button
-              onClick={handleDecline}
-              variant="outline"
-              size="sm"
-              className="whitespace-nowrap"
-            >
-              Отклонить
-            </Button>
             <Button
               onClick={handleAccept}
               size="sm"
               className="whitespace-nowrap"
             >
-              Принять
+              Я согласен
             </Button>
           </div>
         </div>

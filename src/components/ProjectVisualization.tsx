@@ -65,7 +65,7 @@ const ProjectVisualization = () => {
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Сравните: было — стало — может быть
+            Сравните: было — по проекту — может быть
           </h2>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
             Архивные фотографии, текущий проект реконструкции и наше предложение по восстановлению исторического облика
@@ -77,7 +77,7 @@ const ProjectVisualization = () => {
           <div>
             <h3 className="text-2xl font-bold mb-2 text-center">Исторические фото</h3>
             <p className="text-muted-foreground mb-6 text-center">
-              Архивные фотографии улицы показывают традиционный облик со светлым камнем
+              Архивные фотографии показывают исторический облик улицы
             </p>
             <Carousel className="w-full max-w-5xl mx-auto">
               <CarouselContent>
@@ -118,9 +118,9 @@ const ProjectVisualization = () => {
           <div>
             <h3 className="text-2xl font-bold mb-2 text-center">Проект властей</h3>
             <p className="text-muted-foreground mb-6 text-center">
-              Планируемая реконструкция с использованием тёмного гранита
+              Планируемая реконструкция с использованием тёмного гранита<br></br>(качественные визуализации не опубликованы, фактический цвет гранита более темный)
             </p>
-            <Carousel className="w-full max-w-4xl mx-auto">
+            <Carousel className="w-full max-w-2xl mx-auto">
               <CarouselContent>
                 {officialImages.map((image, index) => (
                   <CarouselItem key={index} className="md:basis-1/2">
