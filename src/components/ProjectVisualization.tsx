@@ -120,18 +120,24 @@ const ProjectVisualization = () => {
             <p className="text-muted-foreground mb-6 text-center">
               Планируемая реконструкция с использованием тёмного гранита
             </p>
-            <div className="flex justify-center gap-4 flex-wrap">
-              {officialImages.map((image, index) => (
-                <div key={index} className="overflow-hidden rounded-lg border border-border cursor-pointer w-full md:w-[45%] lg:w-[380px]">
-                  <img
-                    src={image.src}
-                    alt={image.alt}
-                    className="w-full h-auto object-cover transition-transform duration-300 hover:scale-105"
-                    onClick={() => openViewer(image.src, image.alt)}
-                  />
-                </div>
-              ))}
-            </div>
+            <Carousel className="w-full max-w-4xl mx-auto">
+              <CarouselContent>
+                {officialImages.map((image, index) => (
+                  <CarouselItem key={index} className="md:basis-1/2">
+                    <div className="group relative overflow-hidden rounded-lg border border-border cursor-pointer">
+                      <img
+                        src={image.src}
+                        alt={image.alt}
+                        className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
+                        onClick={() => openViewer(image.src, image.alt)}
+                      />
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious />
+              <CarouselNext />
+            </Carousel>
           </div>
 
           {/* Proposed Concept Section */}
