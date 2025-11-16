@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { ExternalLink, X } from "lucide-react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { Dialog, DialogContent } from "./ui/dialog";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./ui/carousel";
 import historical1 from "@/assets/historical_1.jpg";
 import historical2 from "@/assets/historical_2.jpg";
 import historical3 from "@/assets/historical_3.jpg";
@@ -63,7 +63,7 @@ const ProjectVisualization = () => {
   return (
     <section className="py-12 md:py-16 bg-card">
       <div className="container mx-auto px-4 max-w-6xl">
-        <div className="text-center mb-8">
+        <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Сравните: было — стало — может быть
           </h2>
@@ -72,52 +72,57 @@ const ProjectVisualization = () => {
           </p>
         </div>
         
-        <Tabs defaultValue="historical" className="w-full">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="historical">Исторические фото</TabsTrigger>
-            <TabsTrigger value="official">Проект властей</TabsTrigger>
-            <TabsTrigger value="proposed">Наша концепция</TabsTrigger>
-          </TabsList>
-          
-          <TabsContent value="historical" className="mt-6">
-            <p className="text-muted-foreground mb-4 text-center">
+        <div className="space-y-12">
+          {/* Historical Section */}
+          <div>
+            <h3 className="text-2xl font-bold mb-2 text-center">Исторические фото</h3>
+            <p className="text-muted-foreground mb-6 text-center">
               Архивные фотографии улицы показывают традиционный облик со светлым камнем
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {historicalImages.map((image, index) => {
-                const sourceData = historicalFiles.find(f => f.file === `historical_${index + 1}.jpg`);
-                return (
-                  <div key={index} className="group relative overflow-hidden rounded-lg border border-border cursor-pointer">
-                    <img
-                      src={image.src}
-                      alt={image.alt}
-                      className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
-                      onClick={() => openViewer(image.src, image.alt)}
-                    />
-                    {sourceData && (
-                      <a
-                        href={sourceData.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="absolute bottom-2 right-2 bg-background/90 backdrop-blur-sm px-3 py-1.5 rounded-md text-sm text-foreground hover:bg-accent hover:text-accent-foreground transition-colors flex items-center gap-1.5"
-                      >
-                        Источник
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </TabsContent>
-          
-          <TabsContent value="official" className="mt-6">
-            <p className="text-muted-foreground mb-4 text-center">
+            <Carousel className="w-full max-w-5xl mx-auto">
+              <CarouselContent>
+                {historicalImages.map((image, index) => {
+                  const sourceData = historicalFiles.find(f => f.file === `historical_${index + 1}.jpg`);
+                  return (
+                    <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+                      <div className="group relative overflow-hidden rounded-lg border border-border cursor-pointer">
+                        <img
+                          src={image.src}
+                          alt={image.alt}
+                          className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
+                          onClick={() => openViewer(image.src, image.alt)}
+                        />
+                        {sourceData && (
+                          <a
+                            href={sourceData.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="absolute bottom-2 right-2 bg-background/90 backdrop-blur-sm px-3 py-1.5 rounded-md text-sm text-foreground hover:bg-accent hover:text-accent-foreground transition-colors flex items-center gap-1.5"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            Источник
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    </CarouselItem>
+                  );
+                })}
+              </CarouselContent>
+              <CarouselPrevious />
+              <CarouselNext />
+            </Carousel>
+          </div>
+
+          {/* Official Project Section */}
+          <div>
+            <h3 className="text-2xl font-bold mb-2 text-center">Проект властей</h3>
+            <p className="text-muted-foreground mb-6 text-center">
               Планируемая реконструкция с использованием тёмного гранита
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="flex justify-center gap-4 flex-wrap">
               {officialImages.map((image, index) => (
-                <div key={index} className="overflow-hidden rounded-lg border border-border cursor-pointer">
+                <div key={index} className="overflow-hidden rounded-lg border border-border cursor-pointer w-full md:w-[45%] lg:w-[380px]">
                   <img
                     src={image.src}
                     alt={image.alt}
@@ -127,10 +132,12 @@ const ProjectVisualization = () => {
                 </div>
               ))}
             </div>
-          </TabsContent>
-          
-          <TabsContent value="proposed" className="mt-6">
-            <p className="text-muted-foreground mb-4 text-center">
+          </div>
+
+          {/* Proposed Concept Section */}
+          <div>
+            <h3 className="text-2xl font-bold mb-2 text-center">Наша концепция</h3>
+            <p className="text-muted-foreground mb-6 text-center">
               Предлагаемая концепция восстановления исторического облика со светлым камнем и озеленением
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -145,8 +152,8 @@ const ProjectVisualization = () => {
                 </div>
               ))}
             </div>
-          </TabsContent>
-        </Tabs>
+          </div>
+        </div>
 
         <Dialog open={isViewerOpen} onOpenChange={closeViewer}>
           <DialogContent className="max-w-[95vw] max-h-[95vh] p-0 overflow-hidden bg-black/95">

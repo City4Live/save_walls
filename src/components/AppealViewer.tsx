@@ -42,6 +42,14 @@ const AppealViewer = () => {
         description: "Теперь вы можете вставить его в форму обращения"
       });
       setTimeout(() => setCopied(false), 3000);
+      
+      // Scroll to instructions section
+      setTimeout(() => {
+        const instructionsSection = document.querySelector('section.py-12.md\\:py-16.bg-muted\\/50');
+        if (instructionsSection) {
+          instructionsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 300);
     } catch (err) {
       toast.error("Ошибка копирования", {
         description: "Попробуйте выделить текст вручную"
