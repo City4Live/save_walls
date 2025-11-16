@@ -1,5 +1,7 @@
-import { ExternalLink } from "lucide-react";
+import { useState, useEffect } from "react";
+import { ExternalLink, X } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
+import { Dialog, DialogContent } from "./ui/dialog";
 import historical1 from "@/assets/historical_1.jpg";
 import historical2 from "@/assets/historical_2.jpg";
 import historical3 from "@/assets/historical_3.jpg";
@@ -12,6 +14,34 @@ import proposed3 from "@/assets/proposed_3.jpg";
 import historicalFiles from "@/data/historical_files.json";
 
 const ProjectVisualization = () => {
+  const [selectedImage, setSelectedImage] = useState<{ src: string; alt: string } | null>(null);
+  const [isViewerOpen, setIsViewerOpen] = useState(false);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      if (isViewerOpen) {
+        setIsViewerOpen(false);
+        setSelectedImage(null);
+      }
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [isViewerOpen]);
+
+  const openViewer = (src: string, alt: string) => {
+    setSelectedImage({ src, alt });
+    setIsViewerOpen(true);
+    window.history.pushState({ imageViewer: true }, "");
+  };
+
+  const closeViewer = () => {
+    setIsViewerOpen(false);
+    setSelectedImage(null);
+    if (window.history.state?.imageViewer) {
+      window.history.back();
+    }
+  };
   const historicalImages = [
     { src: historical1, alt: "Историческое фото улицы Адмирала Октябрьского 1" },
     { src: historical2, alt: "Историческое фото улицы Адмирала Октябрьского 2" },
@@ -57,11 +87,12 @@ const ProjectVisualization = () => {
               {historicalImages.map((image, index) => {
                 const sourceData = historicalFiles.find(f => f.file === `historical_${index + 1}.jpg`);
                 return (
-                  <div key={index} className="group relative overflow-hidden rounded-lg border border-border">
+                  <div key={index} className="group relative overflow-hidden rounded-lg border border-border cursor-pointer">
                     <img
                       src={image.src}
                       alt={image.alt}
                       className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
+                      onClick={() => openViewer(image.src, image.alt)}
                     />
                     {sourceData && (
                       <a
@@ -86,11 +117,12 @@ const ProjectVisualization = () => {
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {officialImages.map((image, index) => (
-                <div key={index} className="overflow-hidden rounded-lg border border-border">
+                <div key={index} className="overflow-hidden rounded-lg border border-border cursor-pointer">
                   <img
                     src={image.src}
                     alt={image.alt}
-                    className="w-full h-auto object-cover"
+                    className="w-full h-auto object-cover transition-transform duration-300 hover:scale-105"
+                    onClick={() => openViewer(image.src, image.alt)}
                   />
                 </div>
               ))}
@@ -103,17 +135,37 @@ const ProjectVisualization = () => {
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {proposedImages.map((image, index) => (
-                <div key={index} className="overflow-hidden rounded-lg border border-border">
+                <div key={index} className="overflow-hidden rounded-lg border border-border cursor-pointer">
                   <img
                     src={image.src}
                     alt={image.alt}
-                    className="w-full h-auto object-cover"
+                    className="w-full h-auto object-cover transition-transform duration-300 hover:scale-105"
+                    onClick={() => openViewer(image.src, image.alt)}
                   />
                 </div>
               ))}
             </div>
           </TabsContent>
         </Tabs>
+
+        <Dialog open={isViewerOpen} onOpenChange={closeViewer}>
+          <DialogContent className="max-w-[95vw] max-h-[95vh] p-0 overflow-hidden bg-black/95">
+            <button
+              onClick={closeViewer}
+              className="absolute top-4 right-4 z-50 rounded-full bg-background/80 p-2 hover:bg-background transition-colors"
+              aria-label="Закрыть"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            {selectedImage && (
+              <img
+                src={selectedImage.src}
+                alt={selectedImage.alt}
+                className="w-full h-full object-contain"
+              />
+            )}
+          </DialogContent>
+        </Dialog>
       </div>
     </section>
   );
