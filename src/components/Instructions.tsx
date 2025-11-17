@@ -41,7 +41,7 @@ const Instructions = () => {
                   rel="noopener noreferrer"
                   className="text-primary underline hover:text-primary/80 font-medium"
                 >
-                  Открыть приложение «Решаем вместе»
+                  Открыть приложение «Решаем&nbsp;вместе» 
                 </a>
                 (откроется приложение или магазин приложений)
               </li>
@@ -84,7 +84,7 @@ const Instructions = () => {
             <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
               Сайт Ленинского округа
             </h3>
-            <h4 className="font-semibold mb-2">У нет аккаунта госуслуг?</h4>
+            <h4 className="font-semibold mb-2">У вас нет аккаунта госуслуг?</h4>
             <ol className="space-y-3 text-foreground/90 list-decimal list-inside">
               <li>
                 <a
