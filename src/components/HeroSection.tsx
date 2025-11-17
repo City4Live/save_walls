@@ -3,7 +3,7 @@ import { Button } from "./ui/button";
 
 const HeroSection = () => {
   const scrollToAction = () => {
-    const appealSection = document.getElementById('appeal-section');
+    const appealSection = document.getElementById('appeal-viewer');
     appealSection?.scrollIntoView({ behavior: 'smooth' });
   };
 
