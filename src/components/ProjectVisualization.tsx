@@ -10,6 +10,8 @@ import historical4 from "@/assets/historical_4.jpg";
 import official1 from "@/assets/official_1.jpg";
 import official2 from "@/assets/official_2.jpg";
 import official3 from "@/assets/official_3.jpg";
+import official1_mod from "@/assets/official_1_mod.png";
+import official2_mod from "@/assets/official_2_mod.png";
 import proposed1 from "@/assets/proposed_1.jpg";
 import proposed2 from "@/assets/proposed_2.jpg";
 import proposed3 from "@/assets/proposed_3.jpg";
@@ -52,9 +54,11 @@ const ProjectVisualization = () => {
   ];
 
   const officialImages = [
-    { src: official1, alt: "Проект реконструкции с тёмным гранитом 1" },
-    { src: official2, alt: "Проект реконструкции с тёмным гранитом 2" },
-    { src: official3, alt: "Фотография реального цвета предлагаемого гранита" },
+    { src: official1_mod, alt: "❌ Деревья и кустарники уничтожены", showMsg: true },
+    { src: official3, alt: "Фотография реального цвета предлагаемого гранита - Телеграмм Людмилы Борденюк", showMsg: true },
+    { src: official2_mod, alt: "❌ Деревья и кустарники уничтожены", showMsg: true },
+    { src: official1, alt: "Проект реконструкции с тёмным гранитом 1", showMsg: false },
+    { src: official2, alt: "Проект реконструкции с тёмным гранитом 2", showMsg: false },
   ];
 
   const proposedImages = [
@@ -132,7 +136,7 @@ const ProjectVisualization = () => {
           <div>
             <h3 className="text-2xl font-bold mb-2 text-center">Проект властей</h3>
             <Carousel 
-              className="w-full max-w-3xl mx-auto"
+              className="w-full max-w-5xl mx-auto"
               plugins={[
                 Autoplay({
                   delay: 4000,
@@ -144,16 +148,16 @@ const ProjectVisualization = () => {
               <CarouselContent>
                 {officialImages.map((image, index) => (
                   <CarouselItem key={index} className="md:basis-1/2">
-                    <div className="group relative overflow-hidden rounded-lg border border-border cursor-pointer h-80 flex items-center justify-center bg-muted">
+                    <div className="group relative overflow-hidden rounded-lg border border-border cursor-pointer h-64 flex items-center justify-center bg-muted">
                       <img
                         src={image.src}
                         alt={image.alt}
                         className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                         onClick={() => openViewer(image.src, image.alt)}
                       />
-                      {index === 2 && (
-                        <div className="absolute bottom-2 left-2 right-2 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-md text-sm">
-                          <p className="text-foreground font-medium">{image.alt}</p>
+                      {image.showMsg && (
+                        <div className="absolute bottom-2 left-2 mr-2 bg-background/90 backdrop-blur-sm px-3 flex align-items py-2 rounded-md text-sm">
+                          <span className="text-foreground">{image.alt}</span>
                         </div>
                       )}
                     </div>
@@ -168,7 +172,7 @@ const ProjectVisualization = () => {
                 Планируемая реконструкция с использованием тёмного гранита
               </p>
               <p className="text-destructive font-semibold max-w-3xl mx-auto">
-                ❌ Деревья и кустарники уничтожены, восстановление проектом не предусмотрено
+                ❌ Деревья и кустарники уничтожены, их восстановление проектом не предусмотрено
               </p>
             </div>
           </div>
@@ -208,7 +212,7 @@ const ProjectVisualization = () => {
               <img
                 src={selectedImage.src}
                 alt={selectedImage.alt}
-                className="max-w-full max-h-[95vh] object-contain"
+                className="w-full max-h-[95vh] object-contain"
               />
             )}
           </DialogContent>

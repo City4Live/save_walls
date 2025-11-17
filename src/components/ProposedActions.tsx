@@ -1,5 +1,4 @@
-import { Heart, Building2, Users, Send } from "lucide-react";
-import { Card, CardContent } from "./ui/card";
+import { Send } from "lucide-react";
 import { Button } from "./ui/button";
 
 const ProposedActions = () => {
