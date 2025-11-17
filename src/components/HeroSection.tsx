@@ -29,21 +29,6 @@ const HeroSection = () => {
               <ArrowDown className="ml-2 h-5 w-5" />
             </Button>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20">
-              <div className="text-3xl md:text-4xl font-bold mb-2">&gt;100</div>
-              <div className="text-sm md:text-base text-white/90">лет истории</div>
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20">
-              <div className="text-3xl md:text-4xl font-bold mb-2">2 мин</div>
-              <div className="text-sm md:text-base text-white/90">чтобы отправить обращение</div>
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20">
-              <div className="text-3xl md:text-4xl font-bold mb-2">2025 год</div>
-              <div className="text-sm md:text-base text-white/90">шанс вернуть исторический облик</div>
-            </div>
-          </div>
         </div>
       </div>
     </section>

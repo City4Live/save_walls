@@ -53,28 +53,7 @@ const WhyItMatters = () => {
             </CardContent>
           </Card>
         </div>
-
-        <div className="bg-card border-2 border-primary rounded-lg p-6 md:p-8">
-          <h3 className="text-2xl font-bold mb-4 text-center">Что мы предлагаем?</h3>
-          <ul className="space-y-3 max-w-2xl mx-auto">
-            <li className="flex items-start gap-3">
-              <span className="text-primary font-bold text-xl">•</span>
-              <span>Восстановить оригинальную кладку из светлого камня начала XX века</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="text-primary font-bold text-xl">•</span>
-              <span>Сохранить и дополнить зелёные насаждения вдоль улицы</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="text-primary font-bold text-xl">•</span>
-              <span>Использовать материалы, характерные для исторического облика Севастополя</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="text-primary font-bold text-xl">•</span>
-              <span>Вернуть улице её традиционный светлый и уютный облик</span>
-            </li>
-          </ul>
-          <div className="flex justify-center mt-6">
+        <div className="flex justify-center mt-6">
             <Button
               onClick={() => {
                 const appealSection = document.getElementById('appeal-viewer');
@@ -87,7 +66,6 @@ const WhyItMatters = () => {
               Отправить обращение
             </Button>
           </div>
-        </div>
       </div>
     </section>
   );

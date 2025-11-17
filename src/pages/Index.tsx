@@ -1,6 +1,7 @@
 import HeroSection from "@/components/HeroSection";
 import ImpactStats from "@/components/ImpactStats";
 import InfoSection from "@/components/InfoSection";
+import ProposedActions from "@/components/ProposedActions";
 import WhyItMatters from "@/components/WhyItMatters";
 import ProjectVisualization from "@/components/ProjectVisualization";
 import AppealViewer from "@/components/AppealViewer";
@@ -16,11 +17,12 @@ const Index = () => {
       <main className="flex-grow">
         <ImpactStats />
         <InfoSection />
+        <ProposedActions />
         <ProjectVisualization />
         <AppealViewer />
         <Instructions />
-        <SocialShare />
         <WhyItMatters />
+        <SocialShare />
       </main>
       <Footer />
       <CookieConsent />

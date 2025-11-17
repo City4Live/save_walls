@@ -132,7 +132,7 @@ const ProjectVisualization = () => {
           <div>
             <h3 className="text-2xl font-bold mb-2 text-center">Проект властей</h3>
             <Carousel 
-              className="w-full max-w-4xl mx-auto"
+              className="w-full max-w-3xl mx-auto"
               plugins={[
                 Autoplay({
                   delay: 4000,
