@@ -94,11 +94,11 @@ const ProjectVisualization = () => {
                   const sourceData = historicalFiles.find(f => f.file === `historical_${index + 1}.jpg`);
                   return (
                     <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-                      <div className="group relative overflow-hidden rounded-lg border border-border cursor-pointer">
+                      <div className="group relative overflow-hidden rounded-lg border border-border cursor-pointer h-64 flex items-center justify-center bg-muted">
                         <img
                           src={image.src}
                           alt={image.alt}
-                          className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
+                          className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                           onClick={() => openViewer(image.src, image.alt)}
                         />
                         {sourceData && (
@@ -144,11 +144,11 @@ const ProjectVisualization = () => {
               <CarouselContent>
                 {officialImages.map((image, index) => (
                   <CarouselItem key={index} className="md:basis-1/2">
-                    <div className="group relative overflow-hidden rounded-lg border border-border cursor-pointer">
+                    <div className="group relative overflow-hidden rounded-lg border border-border cursor-pointer h-80 flex items-center justify-center bg-muted">
                       <img
                         src={image.src}
                         alt={image.alt}
-                        className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
+                        className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                         onClick={() => openViewer(image.src, image.alt)}
                       />
                       {index === 2 && (
@@ -178,11 +178,11 @@ const ProjectVisualization = () => {
             <h3 className="text-2xl font-bold mb-2 text-center">Наша концепция</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {proposedImages.map((image, index) => (
-                <div key={index} className="overflow-hidden rounded-lg border border-border cursor-pointer">
+                <div key={index} className="overflow-hidden rounded-lg border border-border cursor-pointer h-80 flex items-center justify-center bg-muted">
                   <img
                     src={image.src}
                     alt={image.alt}
-                    className="w-full h-auto object-cover transition-transform duration-300 hover:scale-105"
+                    className="w-full h-full object-contain transition-transform duration-300 hover:scale-105"
                     onClick={() => openViewer(image.src, image.alt)}
                   />
                 </div>
@@ -196,7 +196,7 @@ const ProjectVisualization = () => {
         </div>
 
         <Dialog open={isViewerOpen} onOpenChange={closeViewer}>
-          <DialogContent className="max-w-[95vw] max-h-[95vh] p-0 overflow-hidden bg-black/95">
+          <DialogContent className="max-w-[95vw] max-h-[95vh] p-0 overflow-hidden bg-black/95 flex items-center justify-center">
             <button
               onClick={closeViewer}
               className="absolute top-4 right-4 z-50 rounded-full bg-background/80 p-2 hover:bg-background transition-colors"
@@ -208,7 +208,7 @@ const ProjectVisualization = () => {
               <img
                 src={selectedImage.src}
                 alt={selectedImage.alt}
-                className="w-full h-full object-contain"
+                className="max-w-full max-h-[95vh] object-contain"
               />
             )}
           </DialogContent>
