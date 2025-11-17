@@ -1,5 +1,6 @@
-import { Heart, Building2, Users } from "lucide-react";
+import { Heart, Building2, Users, Send } from "lucide-react";
 import { Card, CardContent } from "./ui/card";
+import { Button } from "./ui/button";
 
 const WhyItMatters = () => {
   return (
@@ -70,9 +71,22 @@ const WhyItMatters = () => {
             </li>
             <li className="flex items-start gap-3">
               <span className="text-primary font-bold text-xl">•</span>
-              <span>Провести общественные обсуждения проекта реконструкции</span>
+              <span>Вернуть улице её традиционный светлый и уютный облик</span>
             </li>
           </ul>
+          <div className="flex justify-center mt-6">
+            <Button
+              onClick={() => {
+                const appealSection = document.getElementById('appeal-viewer');
+                appealSection?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }}
+              className="gap-2"
+              size="lg"
+            >
+              <Send className="h-5 w-5" />
+              Отправить обращение
+            </Button>
+          </div>
         </div>
       </div>
     </section>
