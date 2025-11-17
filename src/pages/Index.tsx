@@ -16,11 +16,11 @@ const Index = () => {
       <main className="flex-grow">
         <ImpactStats />
         <InfoSection />
-        <WhyItMatters />
         <ProjectVisualization />
         <AppealViewer />
         <Instructions />
         <SocialShare />
+        <WhyItMatters />
       </main>
       <Footer />
       <CookieConsent />

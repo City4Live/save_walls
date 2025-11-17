@@ -2,12 +2,14 @@ import { useState, useEffect } from "react";
 import { ExternalLink, X } from "lucide-react";
 import { Dialog, DialogContent } from "./ui/dialog";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
 import historical1 from "@/assets/historical_1.jpg";
 import historical2 from "@/assets/historical_2.jpg";
 import historical3 from "@/assets/historical_3.jpg";
 import historical4 from "@/assets/historical_4.jpg";
 import official1 from "@/assets/official_1.jpg";
 import official2 from "@/assets/official_2.jpg";
+import official3 from "@/assets/official_3.jpg";
 import proposed1 from "@/assets/proposed_1.jpg";
 import proposed2 from "@/assets/proposed_2.jpg";
 import proposed3 from "@/assets/proposed_3.jpg";
@@ -52,6 +54,7 @@ const ProjectVisualization = () => {
   const officialImages = [
     { src: official1, alt: "Проект реконструкции с тёмным гранитом 1" },
     { src: official2, alt: "Проект реконструкции с тёмным гранитом 2" },
+    { src: official3, alt: "Фотография реального цвета предлагаемого гранита" },
   ];
 
   const proposedImages = [
@@ -76,10 +79,16 @@ const ProjectVisualization = () => {
           {/* Historical Section */}
           <div>
             <h3 className="text-2xl font-bold mb-2 text-center">Исторические фото</h3>
-            <p className="text-muted-foreground mb-6 text-center">
-              Архивные фотографии показывают исторический облик улицы
-            </p>
-            <Carousel className="w-full max-w-5xl mx-auto">
+            <Carousel 
+              className="w-full max-w-5xl mx-auto"
+              plugins={[
+                Autoplay({
+                  delay: 4000,
+                  stopOnInteraction: true,
+                  stopOnMouseEnter: true,
+                }),
+              ]}
+            >
               <CarouselContent>
                 {historicalImages.map((image, index) => {
                   const sourceData = historicalFiles.find(f => f.file === `historical_${index + 1}.jpg`);
@@ -109,18 +118,29 @@ const ProjectVisualization = () => {
                   );
                 })}
               </CarouselContent>
-              <CarouselPrevious />
-              <CarouselNext />
+              <CarouselPrevious className="left-2 md:left-4" />
+              <CarouselNext className="right-2 md:right-4" />
             </Carousel>
+            <div className="mt-6 text-center">
+              <p className="text-muted-foreground max-w-3xl mx-auto">
+                Архивные фотографии улицы показывают традиционный облик с историческим камнем
+              </p>
+            </div>
           </div>
 
           {/* Official Project Section */}
           <div>
             <h3 className="text-2xl font-bold mb-2 text-center">Проект властей</h3>
-            <p className="text-muted-foreground mb-6 text-center">
-              Планируемая реконструкция с использованием тёмного гранита<br></br>(качественные визуализации не опубликованы, фактический цвет гранита более темный)
-            </p>
-            <Carousel className="w-full max-w-2xl mx-auto">
+            <Carousel 
+              className="w-full max-w-4xl mx-auto"
+              plugins={[
+                Autoplay({
+                  delay: 4000,
+                  stopOnInteraction: true,
+                  stopOnMouseEnter: true,
+                }),
+              ]}
+            >
               <CarouselContent>
                 {officialImages.map((image, index) => (
                   <CarouselItem key={index} className="md:basis-1/2">
@@ -131,21 +151,31 @@ const ProjectVisualization = () => {
                         className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
                         onClick={() => openViewer(image.src, image.alt)}
                       />
+                      {index === 2 && (
+                        <div className="absolute bottom-2 left-2 right-2 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-md text-sm">
+                          <p className="text-foreground font-medium">{image.alt}</p>
+                        </div>
+                      )}
                     </div>
                   </CarouselItem>
                 ))}
               </CarouselContent>
-              <CarouselPrevious />
-              <CarouselNext />
+              <CarouselPrevious className="left-2 md:left-4" />
+              <CarouselNext className="right-2 md:right-4" />
             </Carousel>
+            <div className="mt-6 text-center">
+              <p className="text-muted-foreground max-w-3xl mx-auto mb-3">
+                Планируемая реконструкция с использованием тёмного гранита
+              </p>
+              <p className="text-destructive font-semibold max-w-3xl mx-auto">
+                ❌ Деревья и кустарники уничтожены, восстановление проектом не предусмотрено
+              </p>
+            </div>
           </div>
 
           {/* Proposed Concept Section */}
           <div>
             <h3 className="text-2xl font-bold mb-2 text-center">Наша концепция</h3>
-            <p className="text-muted-foreground mb-6 text-center">
-              Предлагаемая концепция восстановления исторического облика со светлым камнем и озеленением
-            </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {proposedImages.map((image, index) => (
                 <div key={index} className="overflow-hidden rounded-lg border border-border cursor-pointer">
@@ -158,7 +188,11 @@ const ProjectVisualization = () => {
                 </div>
               ))}
             </div>
-          </div>
+            <div className="mt-6 text-center">
+              <p className="text-muted-foreground mb-6 text-center">
+                Предлагаемая концепция восстановления исторического облика со светлым камнем и озеленением
+              </p>
+            </div>
         </div>
 
         <Dialog open={isViewerOpen} onOpenChange={closeViewer}>
@@ -179,6 +213,7 @@ const ProjectVisualization = () => {
             )}
           </DialogContent>
         </Dialog>
+        </div>
       </div>
     </section>
   );
