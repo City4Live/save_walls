@@ -15,10 +15,10 @@ const Index = () => {
     <div className="min-h-screen flex flex-col">
       <HeroSection />
       <main className="flex-grow">
-        <ImpactStats />
         <InfoSection />
-        <ProposedActions />
         <ProjectVisualization />
+        <ProposedActions />
+        <ImpactStats />
         <AppealViewer />
         <Instructions />
         <WhyItMatters />
